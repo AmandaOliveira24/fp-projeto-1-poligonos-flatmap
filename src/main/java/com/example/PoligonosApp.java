@@ -178,9 +178,26 @@ public class PoligonosApp extends Application {
     /// Desta forma, basta retornar este resultado como uma nova lista de [Double].
     ///
     /// @return uma lista contendo o perímetro de cada polígono
-    protected List<Double> perimetros(){
-        // TODO Apague esta linha e a próxima e implemente seu código
-        return List.of();
+    protected List<Double> perimetros() {
+        return pontosPoligonos.stream()
+            .flatMap(listaPontos -> {
+                Point ultimoPonto = listaPontos.get(listaPontos.size() - 1);
+
+                Point pontoInicial = new Point(
+                    ultimoPonto.x(),
+                    ultimoPonto.y()
+                );
+
+                BinaryOperator<Point> calcularDistancia =
+                    (p1, p2) -> new Point(p1, p2);
+
+                Point resultado = listaPontos.stream()
+                    .reduce(pontoInicial, calcularDistancia);
+
+                return Stream.of(resultado);
+            })
+            .map(Point::distance)
+            .toList();
     }
 }
 
