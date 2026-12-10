@@ -83,18 +83,7 @@ public class PoligonosApp extends Application {
         final var scene = new Scene(root, 800, 600);
 
         pontosPoligonos.stream()
-            .map(listaPontos -> {
-                final var poligono = new Polygon();
-
-                listaPontos.forEach(point ->
-                    poligono.getPoints().addAll(point.x(), point.y())
-                );
-
-                poligono.setFill(Color.BLUE);
-                poligono.setStroke(Color.BLACK);
-
-                return poligono;
-            })
+            .map(PoligonosApp::criarPoligono)
             .forEach(root.getChildren()::add);
 
         final List<String> perimetros = perimetros().stream().map(p -> String.format("%.1f", p)).toList();
@@ -107,6 +96,21 @@ public class PoligonosApp extends Application {
         mainStage.setAlwaysOnTop(true);
         mainStage.show();
     }
+
+    private static Polygon criarPoligono(final List<Point> listaPontos) {
+        final var poligono = new Polygon();
+
+        listaPontos.forEach(point ->
+            poligono.getPoints().addAll(point.x(), point.y())
+        );
+
+        poligono.setFill(Color.BLUE);
+        poligono.setStroke(Color.BLACK);
+
+        return poligono;
+    }
+
+
 
     private static Label newLabel(final String title, final int y) {
         final var label = new Label(title);
@@ -129,6 +133,15 @@ public class PoligonosApp extends Application {
     ///
     /// @return uma lista de String indicando se o polígono é um "quadrilátero" (quadrado ou retângulo),
     /// "triângulo", "pentágono", "hexágono" ou apenas um "polígono" geral quando tiver mais de 6 lados.
+    
+    
+    
+    
+    
+    
+    
+    
+    
     protected List<String> tipoPoligonos(){
         return pontosPoligonos.stream()
             .flatMap(listaPontos -> Stream.of(listaPontos.size()))
@@ -188,8 +201,7 @@ public class PoligonosApp extends Application {
                     ultimoPonto.y()
                 );
 
-                BinaryOperator<Point> calcularDistancia =
-                    (p1, p2) -> new Point(p1, p2);
+                BinaryOperator<Point> calcularDistancia = Point::new;
 
                 Point resultado = listaPontos.stream()
                     .reduce(pontoInicial, calcularDistancia);
